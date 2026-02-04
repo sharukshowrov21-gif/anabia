@@ -1,0 +1,416 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anabia - Elegant Women's Fashion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#8B5A5A',
+                        secondary: '#D4A574',
+                        accent: '#F5E6D3',
+                        dark: '#2C1810',
+                        light: '#FDF8F5'
+                    },
+                    fontFamily: {
+                        playfair: ['Playfair Display', 'serif'],
+                        poppins: ['Poppins', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+      <script>
+const menuBtn = document.getElementById("menuBtn");
+const closeMenu = document.getElementById("closeMenu");
+const mobileMenu = document.getElementById("mobileMenu");
+const overlay = document.getElementById("overlay");
+
+menuBtn.onclick = () => {
+  mobileMenu.classList.add("active");
+  overlay.classList.add("active");
+};
+
+closeMenu.onclick = overlay.onclick = () => {
+  mobileMenu.classList.remove("active");
+  overlay.classList.remove("active");
+};
+</script>  body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        .font-playfair {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #FDF8F5 0%, #F5E6D3 50%, #D4A574 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px -12px rgba(139, 90, 90, 0.25);
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #8B5A5A;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #8B5A5A 0%, #D4A574 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(139, 90, 90, 0.4);
+        }
+        
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 1s ease-out forwards;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .scroll-indicator {
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #8B5A5A 0%, #D4A574 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .testimonial-card {
+            background: linear-gradient(145deg, #ffffff 0%, #FDF8F5 100%);
+        }
+        
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.3s ease-in-out;
+        }
+        
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+        
+        .overlay {
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .product-image {
+            transition: transform 0.5s ease;
+        }
+        
+        .product-card:hover .product-image {
+            transform: scale(1.1);
+        }
+        
+        .quick-view {
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .product-card:hover .quick-view {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-light">
+    <!-- Navigation -->
+    <nav class="fixed w-full top-0 z-50 bg-white/90 backdrop-blur-md shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0">
+                    <h1 class="font-playfair text-3xl font-bold gradient-text">Anabia</h1>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="nav-link text-dark font-medium hover:text-primary">Home</a>
+                    <a href="#collections" class="nav-link text-dark font-medium hover:text-primary">Collections</a>
+                    <a href="#new-arrivals" class="nav-link text-dark font-medium hover:text-primary">New Arrivals</a>
+                    <a href="#about" class="nav-link text-dark font-medium hover:text-primary">About</a>
+                    <a href="#contact" class="nav-link text-dark font-medium hover:text-primary">Contact</a>
+                </div>
+                
+                <!-- Icons -->
+                <div class="flex items-center space-x-4">
+                    <button class="text-dark hover:text-primary transition-colors">
+                        <i class="fas fa-search text-xl"></i>
+                    </button>
+                    <button class="text-dark hover:text-primary transition-colors">
+                        <i class="fas fa-heart text-xl"></i>
+                    </button>
+                    <button class="text-dark hover:text-primary transition-colors relative">
+                        <i class="fas fa-shopping-bag text-xl"></i>
+                        <span class="absolute -top-2 -right-2 bg-primary text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">3</span>
+                    </button>
+                    <button id="menuBtn" class="md:hidden text-dark">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Mobile Menu -->
+    <div id="overlay" class="overlay fixed inset-0 bg-black/50 z-40"></div>
+    <div id="mobileMenu" class="mobile-menu fixed top-0 right-0 h-full w-72 bg-white z-50 shadow-2xl">
+        <div class="p-6">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="font-playfair text-2xl font-bold gradient-text">Anabia</h2>
+                <button id="closeMenu" class="text-dark">
+                    <i class="fas fa-times text-2xl"></i>
+                </button>
+            </div>
+            <div class="flex flex-col space-y-4">
+                <a href="#home" class="text-dark font-medium py-2 border-b border-gray-100 hover:text-primary">Home</a>
+                <a href="#collections" class="text-dark font-medium py-2 border-b border-gray-100 hover:text-primary">Collections</a>
+                <a href="#new-arrivals" class="text-dark font-medium py-2 border-b border-gray-100 hover:text-primary">New Arrivals</a>
+                <a href="#about" class="text-dark font-medium py-2 border-b border-gray-100 hover:text-primary">About</a>
+                <a href="#contact" class="text-dark font-medium py-2 border-b border-gray-100 hover:text-primary">Contact</a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Hero Section -->
+    <section id="home" class="hero-gradient min-h-screen flex items-center pt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="fade-in">
+                    <p class="text-primary font-medium tracking-widest mb-4">NEW COLLECTION 2024</p>
+                    <h1 class="font-playfair text-5xl md:text-7xl font-bold text-dark mb-6 leading-tight">
+                        Elegance <br>Redefined
+                    </h1>
+                    <p class="text-gray-600 text-lg mb-8 max-w-md">
+                        Discover the art of timeless fashion with Anabia's exclusive collection. Where sophistication meets modern style.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <button class="btn-primary px-8 py-4 rounded-full text-white font-medium">
+                            Shop Now <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                        <button class="px-8 py-4 rounded-full border-2 border-primary text-primary font-medium hover:bg-primary hover:text-white transition-all">
+                            View Facebook
+                        </button>
+                    </div>
+                    <div class="flex items-center gap-8 mt-12">
+                        <div>
+                            <p class="font-playfair text-3xl font-bold text-dark">15K+</p>
+                            <p class="text-gray-500 text-sm">Happy Customers</p>
+                        </div>
+                        <div class="w-px h-12 bg-gray-300"></div>
+                        <div>
+                            <p class="font-playfair text-3xl font-bold text-dark">500+</p>
+                            <p class="text-gray-500 text-sm">Unique Designs</p>
+                        </div>
+                        <div class="w-px h-12 bg-gray-300"></div>
+                        <div>
+                            <p class="font-playfair text-3xl font-bold text-dark">50+</p>
+                            <p class="text-gray-500 text-sm">Countries</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="floating">
+                        <img src="https://images.unsplash.com/photo-1539008835657-9e8e9680c956?w=600&h=800&fit=crop" alt="Fashion Model" class="rounded-3xl shadow-2xl w-full max-w-md mx-auto">
+                    </div>
+                    <div class="absolute -bottom-10 -left-10 bg-white p-6 rounded-2xl shadow-xl hidden md:block">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 bg-secondary/20 rounded-full flex items-center justify-center">
+                                <i class="fas fa-truck text-primary"></i>
+                            </div>
+                            <div>
+                                <p class="font-medium text-dark">Free Shipping</p>
+                                <p class="text-gray-500 text-sm">On orders over $100</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="absolute -top-5 -right-5 bg-white p-4 rounded-2xl shadow-xl hidden md:block">
+                        <div class="flex items-center gap-2">
+                            <div class="flex -space-x-2">
+                                <img src="https://i.pravatar.cc/40?img=1" class="w-8 h-8 rounded-full border-2 border-white">
+                                <img src="https://i.pravatar.cc/40?img=2" class="w-8 h-8 rounded-full border-2 border-white">
+                                <img src="https://i.pravatar.cc/40?img=3" class="w-8 h-8 rounded-full border-2 border-white">
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <span class="ml-1 font-medium">4.9</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 scroll-indicator hidden md:block">
+            <i class="fas fa-chevron-down text-primary text-2xl"></i>
+        </div>
+    </section>
+    
+    <!-- Categories Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <p class="text-primary font-medium tracking-widest mb-2">EXPLORE</p>
+                <h2 class="font-playfair text-4xl md:text-5xl font-bold text-dark">Shop by Category</h2>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="relative group cursor-pointer overflow-hidden rounded-2xl card-hover">
+                    <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=400&h=500&fit=crop" alt="Dresses" class="w-full h-64 md:h-80 object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark/80 to-transparent flex items-end p-6">
+                        <div>
+                            <h3 class="font-playfair text-xl font-bold text-white">Dresses</h3>
+                            <p class="text-white/80 text-sm">120+ Items</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative group cursor-pointer overflow-hidden rounded-2xl card-hover">
+                    <img src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=400&h=500&fit=crop" alt="Tops" class="w-full h-64 md:h-80 object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark/80 to-transparent flex items-end p-6">
+                        <div>
+                            <h3 class="font-playfair text-xl font-bold text-white">Tops</h3>
+                            <p class="text-white/80 text-sm">85+ Items</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative group cursor-pointer overflow-hidden rounded-2xl card-hover">
+                    <img src="https://images.unsplash.com/photo-1584370848010-d7fe6bc767ec?w=400&h=500&fit=crop" alt="Ethnic Wear" class="w-full h-64 md:h-80 object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark/80 to-transparent flex items-end p-6">
+                        <div>
+                            <h3 class="font-playfair text-xl font-bold text-white">Ethnic Wear</h3>
+                            <p class="text-white/80 text-sm">200+ Items</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative group cursor-pointer overflow-hidden rounded-2xl card-hover">
+                    <img src="https://images.unsplash.com/photo-1591369822096-ffd140ec948f?w=400&h=500&fit=crop" alt="Accessories" class="w-full h-64 md:h-80 object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark/80 to-transparent flex items-end p-6">
+                        <div>
+                            <h3 class="font-playfair text-xl font-bold text-white">Accessories</h3>
+                            <p class="text-white/80 text-sm">150+ Items</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- New Arrivals Section -->
+    <section id="new-arrivals" class="py-20 bg-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-16">
+                <div>
+                    <p class="text-primary font-medium tracking-widest mb-2">TRENDING NOW</p>
+                    <h2 class="font-playfair text-4xl md:text-5xl font-bold text-dark">New Arrivals</h2>
+                </div>
+                <div class="flex gap-2 mt-6 md:mt-0">
+                    <button class="filter-btn px-6 py-2 rounded-full bg-primary text-white font-medium">All</button>
+                    <button class="filter-btn px-6 py-2 rounded-full bg-white text-dark font-medium hover:bg-primary hover:text-white transition-all">Dresses</button>
+                    <button class="filter-btn px-6 py-2 rounded-full bg-white text-dark font-medium hover:bg-primary hover:text-white transition-all">Tops</button>
+                    <button class="filter-btn px-6 py-2 rounded-full bg-white text-dark font-medium hover:bg-primary hover:text-white transition-all">Bottoms</button>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Product Card 1 -->
+                <div class="product-card bg-white rounded-2xl overflow-hidden card-hover">
+                    <div class="relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=400&h=500&fit=crop" alt="Floral Maxi Dress" class="product-image w-full h-80 object-cover">
+                        <div class="absolute top-4 left-4">
+                            <span class="bg-primary text-white text-xs px-3 py-1 rounded-full">New</span>
+                        </div>
+                        <button class="absolute top-4 right-4 w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-lg hover:bg-primary hover:text-white transition-all">
+                            <i class="far fa-heart"></i>
+                        </button>
+                        <div class="quick-view absolute bottom-4 left-4 right-4">
+                            <button class="w-full bg-white/90 backdrop-blur-sm text-dark py-3 rounded-lg font-medium hover:bg-primary hover:text-white transition-all">
+                                Quick View
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-500 text-sm mb-1">Dresses</p>
+                        <h3 class="font-playfair text-lg font-semibold text-dark mb-2">Floral Maxi Dress</h3>
+                        <div class="flex items-center justify-between">
+                            <p class="text-primary font-bold text-xl">$129.00</p>
+                            <div class="flex items-center">
+                                <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                <span class="ml-1 text-gray-600 text-sm">4.8</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product Card 2 -->
+                <div class="product-card bg-white rounded-2xl overflow-hidden card-hover">
+                    <div class="relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1562137369-1a1a0bc66744?w=400&h=500&fit=crop" alt="Silk Blouse" class="product-image w-full h-80 object-cover">
+                        <div class="absolute top-4 left-4">
+                            <span class="bg-secondary text-white text-xs px-3 py-1 rounded-full">Bestseller</span>
+                        </div>
+                        <button class="absolute top-4 right-4 w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-lg hover:bg-primary hover:text-white transition-all">
+                            <i class="far fa-heart"></i>
+                        </button>
+                        <div class="quick-view absolute bottom-4 left-4 right-4">
+                            <button class="w-full bg-white/90 backdrop-blur-sm text-dark py-3 rounded-lg font
